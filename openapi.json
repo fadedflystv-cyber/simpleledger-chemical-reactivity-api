@@ -136,7 +136,7 @@
     "/v1/keys/free": {
       "post": {
         "operationId": "free_key",
-        "summary": "Issue a free API key (100 calls/month, no email)",
+        "summary": "Issue a free API key (20 calls/month, no email)",
         "responses": {
           "201": {
             "description": "Key"

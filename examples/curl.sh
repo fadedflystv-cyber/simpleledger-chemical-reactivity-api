@@ -7,7 +7,7 @@ BASE="https://cameo-reactivity-api.simulatornfl.workers.dev"
 echo "== health"
 curl -sS "$BASE/health"
 
-echo "== free key (100 calls/month)"
+echo "== free key (20 calls/month)"
 KEY="${SIMPLELEDGER_API_KEY:-$(curl -sS -X POST "$BASE/v1/keys/free" | sed -n 's/.*"api_key"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')}"
 
 echo "== search"
