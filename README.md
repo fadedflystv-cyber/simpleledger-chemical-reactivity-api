@@ -10,7 +10,7 @@ Give two or more chemicals by NOAA chemical name or NOAA chemical id. The API re
 
 | Plan | Price / month | Calls / month | How to get a key |
 |---|---:|---:|---|
-| Free | $0 | 100 | `POST /v1/keys/free` (no email) |
+| Free | $0 | 20 | `POST /v1/keys/free` (no email) |
 | Starter | $29 | 5,000 | [Buy Starter](https://buy.stripe.com/cNi9AS3aM2Qf1mxejecbC2p) |
 | Pro | $79 | 25,000 | [Buy Pro](https://buy.stripe.com/dRm00i26I3Uj2qB8YUcbC2q) |
 | Business | $199 | 100,000 | [Buy Business](https://buy.stripe.com/9B66oGeTubmLghrgrmcbC2r) |
@@ -27,7 +27,7 @@ Pass the key as `Authorization: Bearer <key>` or `X-API-Key: <key>`.
 | `GET /v1/chemicals/{id}` | key | One chemical, its reactive groups and reactivity-profile sentences |
 | `POST /v1/reactivity` | key | Body `{"chemicals": ["bleach", "ammonia"]}`, 2 to 10 chemicals |
 | `POST /mcp` | key for `tools/call` | MCP tools `search_chemical`, `check_reactivity` |
-| `POST /v1/keys/free` | none | Free key, 100 calls/month, no email |
+| `POST /v1/keys/free` | none | Free key, 20 calls/month, no email |
 | `GET /v1/key/usage` | key | Usage for the current month |
 | `GET /health` | none | Status and dataset counts |
 | `GET /openapi.json` | none | OpenAPI 3.1 spec (also in this repo as [openapi.json](openapi.json)) |
