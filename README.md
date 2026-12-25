@@ -105,6 +105,10 @@ Dataset served: 5,094 chemicals, 68 reactive groups used for predictions (80 rea
 
 NOAA disclaimer, quoted from the CAMEO Chemicals Terms and Conditions: "The United States Government has used its best efforts to deliver complete data incorporated into CAMEO Chemicals. Nevertheless, the United States Government does not warrant accuracy or completeness, is not responsible for errors and omissions, and is not liable for any direct, indirect, or consequential damages flowing from the recipient's use of CAMEO Chemicals. The CAMEO Chemicals software is being distributed "as is" and the United States Government does not make any warranty claims, either expressed or implied, with respect to the CAMEO Chemicals software, its quality, accuracy, completeness, performance, merchantability, or fitness for any intended purpose."
 
+## Operations note
+
+- Dec 25, 2026: the admin data-load endpoint (PUT /admin/seed) now reads the stored value first and skips the write when it is identical, so re-loading unchanged data spends no KV writes. If a KV write fails, the endpoint returns 503 instead of an unhandled error. This follows the account reaching the Workers KV free daily write limit on Dec 24, 2026, while the chemical data was being loaded.
+
 ## License
 
 The example code and documentation in this repository are MIT licensed; see [LICENSE](LICENSE). The MIT license covers SimpleLedger's own code and docs only. The NOAA CAMEO Chemicals data served by the API is not part of this repository and stays under NOAA's CAMEO Chemicals terms: https://cameochemicals.noaa.gov/help/reference/terms_and_conditions.htm
