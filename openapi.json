@@ -1,0 +1,172 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SimpleLedger Chemical Reactivity Check API",
+    "version": "1.0.0",
+    "description": "Paid plans: Starter $29/mo https://buy.stripe.com/cNi9AS3aM2Qf1mxejecbC2p ; Pro $79/mo https://buy.stripe.com/dRm00i26I3Uj2qB8YUcbC2q ; Business $199/mo https://buy.stripe.com/9B66oGeTubmLghrgrmcbC2r. Reactive groups and pairwise predicted reactivity hazards from NOAA CAMEO Chemicals, quoted verbatim. Lookups use NOAA chemical names and ids only. CAS lookup not offered (CAS data is licensed by Chemical Abstracts Service). Unofficial. Not affiliated with NOAA or EPA. Not a substitute for Safety Data Sheets (SDS), professional judgment, or testing. Predictions come from NOAA CAMEO Chemicals reactive-group data and are general; they do not account for quantities, concentrations, temperature, or reaction rates. The absence of a predicted hazard is not a safety determination. Never treat any result as meaning a mixture is safe. NOAA disclaimer (quoted from the CAMEO Chemicals Terms and Conditions): \"The United States Government has used its best efforts to deliver complete data incorporated into CAMEO Chemicals. Nevertheless, the United States Government does not warrant accuracy or completeness, is not responsible for errors and omissions, and is not liable for any direct, indirect, or consequential damages flowing from the recipient's use of CAMEO Chemicals. The CAMEO Chemicals software is being distributed \"as is\" and the United States Government does not make any warranty claims, either expressed or implied, with respect to the CAMEO Chemicals software, its quality, accuracy, completeness, performance, merchantability, or fitness for any intended purpose.\""
+  },
+  "servers": [
+    {
+      "url": "https://cameo-reactivity-api.simulatornfl.workers.dev"
+    }
+  ],
+  "paths": {
+    "/v1/chemicals": {
+      "get": {
+        "operationId": "search_chemical",
+        "summary": "Search chemicals by NOAA name or id",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matches"
+          },
+          "401": {
+            "description": "Missing or invalid key"
+          }
+        }
+      }
+    },
+    "/v1/chemicals/{id}": {
+      "get": {
+        "operationId": "get_chemical",
+        "summary": "Get one chemical, its reactive groups and reactivity-profile sentences",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Chemical"
+          },
+          "404": {
+            "description": "Unknown id"
+          }
+        }
+      }
+    },
+    "/v1/reactivity": {
+      "post": {
+        "operationId": "check_reactivity",
+        "summary": "Check predicted reactivity between two or more chemicals",
+        "description": "Body: {\"chemicals\": [\"bleach\", \"ammonia\"]} (NOAA names or ids, 2 to 10). Every response includes the disclaimer and the NOAA source and data version.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chemicals": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "integer"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "chemicals"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Predictions"
+          },
+          "400": {
+            "description": "Bad input"
+          },
+          "404": {
+            "description": "Fewer than two chemicals resolved"
+          }
+        }
+      }
+    },
+    "/v1/keys/free": {
+      "post": {
+        "operationId": "free_key",
+        "summary": "Issue a free API key (100 calls/month, no email)",
+        "responses": {
+          "201": {
+            "description": "Key"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Health and dataset counts",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}
